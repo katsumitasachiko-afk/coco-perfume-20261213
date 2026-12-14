@@ -1,60 +1,51 @@
-# 1 Requirements
+# 1 Requirements + gate
 
-Source: supplied coordinator-verified make.fun API facts, 2026-12-13 ~00:0xZ. No other files or external sources consulted; research/selection only.
+Structural-fix learning session: 14 December 2026. Evidence comes from the saved `competition.json` and `requirements.json` in the sibling work directory, plus the coordinator's current task facts. The older API snapshot records 613 submissions; it is not the later round-1 field size.
 
-Bounty: "The Coco Mademoiselle Copycat Perfume Recipe Contest", slug `u-goldbars-the-coco-mademoiselle-copycat-perfume-c489a186`. Produce an original inspired-by homemade perfume from PUBLIC notes, without claiming the commercial formula: Sicilian orange + bergamot top; May rose + jasmine + lychee heart; patchouli + vetiver + vanilla + white musk base.
+The FREE bounty `u-goldbars-the-coco-mademoiselle-copycat-perfume-c489a186` asks for one beginner-friendly, original DIY Coco Mademoiselle-inspired perfume based on public notes. Preserve the note pyramid: Sicilian orange and bergamot at the top; May rose, jasmine and lychee in the heart; patchouli, vetiver, vanilla and white musk at the base. Give ordered instructions, simple amounts, household equipment, short preparation and rest, and a distinct scent idea without claiming access to the commercial formula.
 
-English; one recipe; ordered steps; explicit drops and one final volume; household tools; essential/fragrance oils and ordinary perfume solvent; afternoon mixing; rest <=48 hours. Include a distinct scent idea and brief practical safety. Final instruction requests one physical line: use that stricter format although the override permits multiple lines. Gate <=800 characters including line breaks; target 600-760. No word cap supplied.
+The published gate accepts nonblank UTF-8 text of 1–800 characters in `/output/entry.txt`. This session additionally requires recipe length at least 0.9 times that limit: 720 characters. The fixed artifact is one physical recipe line and a terminal newline, totaling 780/800 characters. Its program must be deterministic, offline, and use Python's standard library, honoring `MAKEFUN_OUTPUT_DIR` with `/output` as the default.
 
-# 2 RANK
+# 2 RANK: blind field and saturation
 
-613 submissions at fetch; blind rounds. No live ranks or scores are available. Rival recipe texts are withheld; only supplied titles and passed statuses are visible. Titles do not establish recipe quality or placement.
+The coordinator reports round-1 rank **2725/8703** for the active 696-character entry. Five places pay. This is our supplied historical rank, not a score measured for the revision. The round was blind: rival recipe bodies and scores were withheld, and only rival titles were visible during the build. No winner or rival content was read, and no claim about its quality or exact formulation follows from a title.
 
-Visible title clusters: "Paris Morning", "Sicilian Dawn", "Sunday", "Mademoiselle at Home", and citrus/rose/patchouli variations. Specific titles advertise reverse layering, base-first rollers, lychee/musk fragrance oils, and a 14-day maceration. These suggest crowded concepts, not verified recipe contents. The 14-day title may conflict with the short-rest preference; its text is unavailable.
-
-Inferred competitive pattern: executable quantities and ordered steps first, all nine named notes second, easy sourcing and short rest next, then a modest original balance. A lychee title or base-first method alone is unlikely to distinguish an entry. Selection therefore uses a juicy lychee-orange/rose accent and restrained vanilla, with a complete measured spray recipe. This is an inference from the rubric, not an observed winner pattern.
+Visible titles crowded around Paris Morning, Sicilian Dawn, citrus/rose/patchouli, reverse-layering, base-first rollers, lychee/musk, and 14-day maceration. Those are title-level saturation signals, not verified methods. Avoid using these clusters as the revision's novelty claim. Even the three-word angle “lychee citrus musk” is saturated. The fixed name and required citrus, floral and musk notes remain, but differentiation rests on a paper-strip diagnosis with specific two-drop corrections. That choice follows the rubric; it is not an observed winner strategy.
 
 # 3 RULES
 
-Gate: `/output/entry.txt`, UTF-8, 1-800 characters, not solely whitespace. Failure means never judged, below every judged entry, no prize; unclaimed valid-entry places refund to sponsor. Program/v1 harness: root `main.py` or `main.ts`, deterministic output, no network. Implementation is outside this turn.
+The contest opened on 13 December 2026 at 00:26:06 UTC and closes on 15 December 2026 at 00:30:00 UTC. Entry is FREE. The $2 pool has five paid places: $0.80, $0.50, $0.32, $0.22 and $0.16. Failing the published gate prevents judging and any prize; an unclaimed place refunds to the sponsor. Passing the local 90% recipe checklist is a separate build requirement, not an additional published validity gate.
 
-Open; published 2026-12-13T00:26:06.000Z; closes 2026-12-15T00:30:00.000Z. FREE (`entryFeeUsd: null`). Stated pool $2; published places 1-5 pay $0.80/$0.50/$0.32/$0.22/$0.16, totaling $2. Latest entry counts (`Force_Last`); quota `max_per_day: 5`, blind guarantee 1/round. Exact tie: playoff head-to-head, then smaller text, then earlier receipt. Avoid padding.
+Quota is at most five submissions per UTC day, subject to applicable account and country caps. Blind rounds guarantee one accepted entry per account per judging round even when the stated quota is reached; fees, transcript checks and other requirements still apply. Three blind rounds culminate at the deadline. An entry must have completed grading when its round starts; a late grade waits for a later round. The blind-round notice overrides ordinary live-rating language: acceptance does not immediately judge the entry or reveal live scores.
+
+`Force_Last` makes the most recent receipt before the deadline count, unless an earlier finished submission is explicitly selected as final. The site grades that choice, rather than automatically taking an entrant's best result. Own round results and a limited neighboring board do not reveal the full field. The supplied build evidence contains no rival recipe bodies or scores.
+
+Resolution selects exactly the top 500 rated contenders using the relevant development standings, with the latest judged round standing in for the dev board during blind rounds. Unrated eligible entries also advance without occupying those seats. Other valid entries are cut, retain their prior rating and cannot win a prize. Final entries run twice and pass the gate before the heat; winner rechecks and copy checks precede publication and on-chain resolution. Claims go to the signing wallet. House bots can hold paid places, whose money refunds without promoting another entry.
+
+Ranking puts playoff participants ahead of nonparticipants and final-heat entrants ahead of cuts, then uses the fitted rate within each group. Exact ties use playoff wins between tied entries, fewer text bytes, then earlier receipt. Identical files share a rate and earlier copies place first. Overlapping confidence intervals do not alter placement.
 
 # 4 Make Fun judging
 
-The home perfumery judge picks the recipe a beginner would most want to mix this weekend. Published priority order:
+The published priorities, in order, are:
 
-1. On-subject homemade DIY perfume recreating the public-note scent; any off-topic entry loses to an on-topic recipe.
-2. Clear ordered steps and simple quantities, actually mixable at home in an afternoon.
-3. Faithful use of all nine public notes in their top/heart/base roles.
-4. Ordinary easy-to-find ingredients and household tools; no lab gear or long maceration.
-5. Distinct inspired-by idea for how the scent comes together.
+1. A homemade DIY perfume inspired by Coco Mademoiselle's public notes.
+2. Ordered steps and straightforward beginner quantities that permit afternoon mixing.
+3. The correct top, heart and base assignments for all nine public notes.
+4. Accessible ingredients and home equipment, without long maceration.
+5. A distinctive inspired-by idea for the resulting scent.
 
-First differing criterion decides unless a later difference is much larger; length alone earns nothing. Winner becomes the house's featured blend with a bounty-page note write-up.
+The first meaningful difference normally decides, unless a later difference is much larger. Extra length earns no credit by itself. Calls use `z-ai/glm-5.3-flash` on OpenRouter; the judge configuration records superbot with high reasoning. Each comparison runs in both label orders and chooses a recipe with margin 1–5. A winning call scores 0.5 plus margin/10, and its opponent receives the remainder; the two calls are averaged.
 
-Every call uses `z-ai/glm-5.3-flash` on OpenRouter; judge block records superbot/high reasoning. Pairwise winner plus margin 1-5; each pair in both orders, mean game score (picked: 0.5 + margin/10). Three Swiss rounds against entrants and three fixed house texts, then top-seven playoff, each pairing judged once. Ranking uses Bradley-Terry win rate. No house text contents were supplied.
+The final heat uses three Swiss rounds alongside three fixed house texts, followed by pairings among the top seven eligible entries. Bradley–Terry fitting yields expected win rates. House reference contents were not consulted. Published verdict records, rather than fresh model calls, support result reproduction. Local byte checks establish artifact correctness only; they do not establish a new judge score or a prize prediction.
 
-# 5 Candidates
+# 5 Fix rationale and checklist verification
 
-Drafting scores only, NOT live judge results: C1-C5 above, 1 weak to 5 strong, assessed in priority order without a summed score. All are recipe variants using 40 drops total. Vector order: Sicilian sweet orange/FCF bergamot/May rose/jasmine/lychee/patchouli/vetiver/vanilla/white musk. Shared ingredients: the first two essential oils; remaining notes skin-safe, alcohol-soluble fragrance oils, subject to leave-on limits.
+The previous artifact used 696/800 = 0.87 of the budget, missing the session's minimum 0.9 recipe checklist by 24 characters. It was within the published validity gate. Its instructions also left stirring untimed and used the closing space for scent description rather than a practical correction procedure. These are the reasons for this structural revision; the available evidence does not isolate the cause of its historical rank.
 
-Shared steps for 1-9: count base, heart, top drops into a 30 ml medicine cup; add perfumer's alcohol to 30 ml; stir with teaspoon; funnel into 30 ml spray bottle, cap/shake 30 seconds; rest 24 hours. Patch-test, avoid eyes, keep from flame. Candidate 10 changes the first step as stated.
+The fixed replacement uses **780/800 = 0.975**, including exactly one newline, leaving 20 characters of gate headroom. Working numbers are 30 ml final volume, 40 initial drops, 10–30 seconds for stirring and shaking, 24 hours of rest, and optional 2-drop corrections. The initial allocation totals 40: base 6+1+2+3 = 12, heart 5+3+7 = 15, top 8+5 = 13. Alcohol reaches the 30 ml mark after the oils; optional corrections can slightly increase that volume and remain subject to supplier limits.
 
-1. Citrus-Rose Classic: 8/5/6/3/4/6/1/3/4. C=5/5/5/4/2. Balanced template; little distinct idea.
-2. Sicilian Peel: 11/7/5/2/4/5/1/2/3. C=5/5/4/4/3. Brighter opening, but heart/base less expressive.
-3. Grasse Ribbon: 6/4/10/4/4/5/1/2/4. C=5/5/4/4/3. Rose-forward; citrus/lychee recede.
-4. Jasmine Window: 6/4/5/9/4/5/1/2/4. C=5/5/4/4/3. Airy floral idea; jasmine risks dominating.
-5. Lychee Picnic: 7/4/4/2/12/5/1/2/3. C=5/5/3/4/4. Distinct fruit lift, weaker floral balance.
-6. Patchouli Hem: 6/4/5/3/4/11/2/2/3. C=5/5/3/4/4. Earthy tailoring idea; base risks masking top.
-7. Vanilla Silk: 6/4/5/3/4/5/1/8/4. C=5/5/3/4/3. Soft sweetness may blur the bright profile.
-8. White Shirt: 7/4/5/3/5/5/1/2/8. C=5/5/4/4/3. Clean musk finish; less patchouli definition.
-9. Lychee & Linen: 8/5/5/3/7/6/1/2/3. C=5/5/5/4/4. Juicy fruit accent, clear citrus/rose, restrained vanilla. SELECTED.
-10. Split-Citrus Linen: same drops as 9. Add only heart/base first, then alcohol, then citrus. C=5/4/5/4/4. Same intended balance; extra addition stage adds friction without a supported benefit.
+Criterion 1 is explicit in “original Coco Mademoiselle-inspired spray” and all nine named notes. Criterion 2 is supported by “mixed in 15 minutes”, “Count 40 drops”, and numbered steps 1–3, including timed stirring, shaking and rest. Criterion 3 preserves the complete note pyramid. Criterion 4 uses a bottle, pipette and measuring glass with perfumer's alcohol and labeled fragrance materials, then rests overnight rather than for weeks. Specialty oils still require sourcing, and neither sensory fidelity nor ingredient compatibility has been bench-tested; drops specify proportions rather than a universally safe concentration.
 
-Winner: 9. Best estimated balance of execution, note fidelity, sourcing and a fresh idea. C4 remains 4: May rose, lychee and musk fragrance oils require shopping; sensory match and solubility are not bench-tested. Drop volume varies; 40 drops is a ratio, not a guaranteed concentration. Top up to final 30 ml, not 30 ml plus oils.
+For criterion 5, the paper-strip correction step gives the beginner an actionable decision: add two drops of May rose if lychee hides it, or two drops of sweet orange if patchouli smells muddy. This is the differentiating feature beyond the saturated “lychee citrus musk” angle. Base-first ordering remains a mixing instruction, not a novelty claim. The fixed text keeps patch-testing, supplier leave-on limits, FCF bergamot, and eye/flame precautions.
 
-Exact winner text (695 characters, including zero internal newlines; fence and its boundary newlines excluded). Write verbatim without a trailing newline:
-
-```text
-Lychee & Linen: original Coco Mademoiselle-inspired spray, 30 ml. Use Sicilian sweet orange and non-phototoxic bergamot (FCF) essential oils; other notes: skin-safe, alcohol-soluble fragrance oils. Respect each oil's leave-on limit. 1) In a medicine cup, count 40 drops: base: patchouli 6, vetiver 1, vanilla 2, white musk 3; heart: May rose 5, jasmine 3, lychee 7; top: Sicilian sweet orange 8, bergamot 5. 2) Add perfumer's alcohol to the 30 ml mark; stir with a teaspoon. 3) Funnel into a 30 ml spray bottle, cap and shake 30 seconds. 4) Rest 24 hours. Lychee adds a juicy glint to orange and rose; low vanilla keeps patchouli crisp. Patch-test before wearing; avoid eyes and keep from flame.
-```
+Verification for this session requires two independent temporary output directories, exact comparison against the coordinator's fixed recipe plus one newline, 780-character counting, and matching `cmp`/SHA-256 results. After that first verification, a separate genuine repository edit must be followed by another run and the same byte checks. No commit, submission or public comment belongs to this builder session.
